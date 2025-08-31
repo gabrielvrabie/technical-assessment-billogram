@@ -1,0 +1,63 @@
+services:
+  traefik:
+    image: traefik:v2.11
+    command:
+      - --api.insecure=true
+      - --providers.docker=true
+      - --entrypoints.web.address=:80
+      - --entrypoints.websecure.address=:443
+      - --entrypoints.mysql.address=:3306
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - internal
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: app
+    volumes:
+      - ./app:/var/www/html
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.app.rule=Host(`app.local`)"
+      - "traefik.http.services.app.loadbalancer.server.port=80"
+      - "traefik.http.routers.app.priority=1"
+    networks:
+      - internal
+  app-debug:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.debug
+    container_name: app-debug
+    volumes:
+      - ./app:/var/www/html
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.app-debug.rule=Host(`app.local`) && Headers(`Cookie`, `XDEBUG_SESSION=PHPSTORM`)"
+      - "traefik.http.services.app-debug.loadbalancer.server.port=80"
+      - "traefik.http.routers.app-debug.priority=10"
+    networks:
+      - internal
+  db:
+    image: mysql
+    restart: always
+    container_name: app-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: app
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    volumes:
+      - ./db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - internal
+
+networks:
+  internal:
+    external: false

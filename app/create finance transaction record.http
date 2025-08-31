@@ -1,0 +1,116 @@
+### Create Finance Transaction Record
+POST http://app.local/api/records
+Content-Type: application/json
+
+{
+  "recordId": "txn-001-2024-01-15",
+  "time": "2024-01-15T10:30:00Z",
+  "sourceId": "bank-api-001",
+  "destinationId": "merchant-123",
+  "type": "positive",
+  "value": "50.75",
+  "unit": "EUR",
+  "reference": "payment-ref-456"
+}
+
+###
+
+### Create Another Finance Transaction Record (Negative Type)
+POST http://app.local/api/records
+Content-Type: application/json
+
+{
+  "recordId": "txn-002-2024-01-15",
+  "time": "2024-01-15T11:45:00Z",
+  "sourceId": "payment-gateway-002",
+  "destinationId": "customer-789",
+  "type": "negative",
+  "value": "75.25",
+  "unit": "EUR",
+  "reference": "refund-ref-789"
+}
+
+###
+
+### Create High-Value Transaction (Will Trigger Alert)
+POST http://app.local/api/records
+Content-Type: application/json
+
+{
+  "recordId": "txn-003-2024-01-15",
+  "time": "2024-01-15T14:20:00Z",
+  "sourceId": "corporate-api-003",
+  "destinationId": "enterprise-456",
+  "type": "positive",
+  "value": "50000.00",
+  "unit": "EUR",
+  "reference": "corporate-payment-001"
+}
+
+###
+
+### Test Duplicate Record (Same recordId and sourceId)
+POST http://app.local/api/records
+Content-Type: application/json
+
+{
+  "recordId": "txn-001-2024-01-15",
+  "sourceId": "bank-api-001",
+  "time": "2024-01-15T10:30:00Z",
+  "destinationId": "merchant-123",
+  "type": "positive",
+  "value": "50.75",
+  "unit": "EUR",
+  "reference": "payment-ref-456"
+}
+
+###
+
+### Test Different SourceId with Same RecordId (Should Work)
+POST http://app.local/api/records
+Content-Type: application/json
+
+{
+  "recordId": "txn-001-2024-01-15",
+  "sourceId": "different-bank-api",
+  "time": "2024-01-15T10:30:00Z",
+  "destinationId": "merchant-123",
+  "type": "positive",
+  "value": "10.75",
+  "unit": "EUR",
+  "reference": "payment-ref-456"
+}
+
+###
+
+### Test Compound Key Uniqueness - Same RecordId, Different SourceId
+POST http://app.local/api/records
+Content-Type: application/json
+
+{
+  "recordId": "compound-test-001",
+  "sourceId": "bank-api-001",
+  "time": "2024-01-15T16:00:00Z",
+  "destinationId": "merchant-456",
+  "type": "positive",
+  "value": "20.00",
+  "unit": "USD",
+  "reference": "compound-test-ref"
+}
+
+###
+
+### Test Compound Key Uniqueness - Same RecordId, Different SourceId (Should Work)
+POST http://app.local/api/records
+Content-Type: application/json
+
+{
+  "recordId": "compound-test-001",
+  "sourceId": "bank-api-002",
+  "time": "2024-01-15T16:30:00Z",
+  "destinationId": "merchant-789",
+  "type": "negative",
+  "value": "50.00",
+  "unit": "EUR",
+  "reference": "compound-test-ref-2"
+}

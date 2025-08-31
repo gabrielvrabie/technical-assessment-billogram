@@ -1,0 +1,67 @@
+### Get All Aggregated Finance Transaction Records
+GET http://app.local/api/records/aggregated
+
+###
+
+### Get Aggregated Records with Time Range Filter
+GET http://app.local/api/records/aggregated?startTime=2024-01-01T00:00:00Z&endTime=2024-01-31T23:59:59Z
+
+###
+
+### Get Aggregated Records for Specific Date
+GET http://app.local/api/records/aggregated?startTime=2024-01-15T00:00:00Z&endTime=2024-01-15T23:59:59Z
+
+###
+
+### Get Aggregated Records for Positive Transactions Only
+GET http://app.local/api/records/aggregated?type=positive
+
+###
+
+### Get Aggregated Records for Negative Transactions Only
+GET http://app.local/api/records/aggregated?type=negative
+
+###
+
+### Get Aggregated Records with Time Range and Type Filter
+GET http://app.local/api/records/aggregated?startTime=2024-01-01T00:00:00Z&endTime=2024-01-31T23:59:59Z&type=positive
+
+###
+
+### Get Aggregated Records for Current Month
+GET http://app.local/api/records/aggregated?startTime=2024-01-01T00:00:00Z&endTime=2024-01-31T23:59:59Z
+
+###
+
+### Get Aggregated Records for Last Week
+GET http://app.local/api/records/aggregated?startTime=2024-01-08T00:00:00Z&endTime=2024-01-14T23:59:59Z
+
+###
+
+### Get Aggregated Records for Today
+GET http://app.local/api/records/aggregated?startTime=2024-01-15T00:00:00Z&endTime=2024-01-15T23:59:59Z
+
+###
+
+### Test Invalid Time Format (Should Return 400 Error)
+GET http://app.local/api/records/aggregated?startTime=invalid-date&endTime=2024-01-31T23:59:59Z
+
+###
+
+### Test Invalid Type (Should Return 400 Error)
+GET http://app.local/api/records/aggregated?type=invalid-type
+
+###
+
+### Get Aggregated Records for High-Value Transactions Period
+GET http://app.local/api/records/aggregated?startTime=2024-01-15T14:00:00Z&endTime=2024-01-15T15:00:00Z
+
+###
+
+### Get Aggregated Records for Specific Currency (EUR)
+GET http://app.local/api/records/aggregated?startTime=2024-01-15T00:00:00Z&endTime=2024-01-15T23:59:59Z
+
+###
+
+### Get Aggregated Records for Business Hours
+GET http://app.local/api/records/aggregated?startTime=2024-01-15T09:00:00Z&endTime=2024-01-15T17:00:00Z
